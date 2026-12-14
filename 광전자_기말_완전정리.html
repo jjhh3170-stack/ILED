@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<title>광전자공학 기말 완전정리</title>
+<style>
+*{box-sizing:border-box;}
+body{font-family:'Malgun Gothic','Nanum Gothic',sans-serif;font-size:13px;line-height:1.5;color:#1a1a1a;max-width:1000px;margin:0 auto;padding:16px;}
+h1{font-size:24px;color:#0b3d66;margin:0 0 6px;}
+h2{font-size:18px;color:#fff;background:#0b3d66;padding:6px 10px;margin:22px 0 10px;border-radius:4px;}
+h3{font-size:15px;color:#0b3d66;border-bottom:2px solid #0b3d66;padding-bottom:3px;margin:16px 0 7px;}
+h4{font-size:13.5px;color:#15559a;margin:11px 0 5px;}
+p{margin:5px 0;} ul{margin:5px 0;padding-left:20px;} li{margin:3px 0;}
+.eq{background:#eef3f8;border-left:4px solid #15559a;padding:8px 12px;margin:7px 0;font-size:13.5px;border-radius:3px;white-space:pre-wrap;}
+.note{background:#fff8e1;border-left:4px solid #f0a500;padding:7px 11px;margin:7px 0;font-size:12.5px;border-radius:3px;}
+.tip{background:#e8f5e9;border-left:4px solid #2e7d32;padding:7px 11px;margin:7px 0;font-size:12.5px;border-radius:3px;}
+.warn{background:#fdecea;border-left:4px solid #c0392b;padding:7px 11px;margin:7px 0;font-size:12.5px;border-radius:3px;}
+.chain{background:#f3e8fb;border-left:4px solid #7b2fbf;padding:8px 12px;margin:7px 0;font-size:13px;border-radius:3px;white-space:pre-wrap;}
+table{border-collapse:collapse;width:100%;margin:7px 0;font-size:12px;}
+th,td{border:1px solid #bbb;padding:4px 7px;text-align:left;vertical-align:top;}
+th{background:#0b3d66;color:#fff;} tr:nth-child(even) td{background:#f4f7fa;}
+.small{font-size:11px;color:#555;}
+.pg{display:inline-block;background:#0b3d66;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;margin-right:3px;}
+.vf{display:inline-block;background:#2e7d32;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;}
+b.k{color:#b02a37;}
+.fig{margin:9px 0;text-align:center;} .fig img{border:1px solid #ccc;border-radius:3px;max-width:100%;}
+.figcap{font-size:11px;color:#555;margin-top:3px;}
+.toc a{color:#15559a;text-decoration:none;} .toc li{margin:3px 0;}
+</style></head><body>
+
+<h1>광전자공학 (무기발광디스플레이) 기말 — 완전 정리본</h1>
+<p class="small">Kasap <i>Optoelectronics and Photonics</i> 2nd + Pierret <i>Adv. Semiconductor Fundamentals</i> + Schubert <i>LEDs</i> + Griffiths <i>QM</i><br>
+범위: <b>Ch.3 (3.6~3.17, 3.16 제외) + Ch.4 (4.1~4.2)</b> · <span class="pg">Lxx pNN</span>=강의 슬라이드 · <b class="k">붉은 글씨</b>=시험 포인트 · 수식은 슬라이드 이미지 대조 <span class="vf">검증</span></p>
+
+<h3>물리상수 &amp; 변환</h3>
+<table>
+<tr><th>기호</th><th>값</th><th>기호</th><th>값</th></tr>
+<tr><td>k (k_B)</td><td>1.38×10⁻²³ J/K = 8.617×10⁻⁵ eV/K</td><td>h</td><td>6.626×10⁻³⁴ J·s = 4.136×10⁻¹⁵ eV·s</td></tr>
+<tr><td>kT @300K</td><td>0.0259 eV ≈ 25.9 meV</td><td>ħ=h/2π</td><td>1.055×10⁻³⁴ J·s</td></tr>
+<tr><td>e (q)</td><td>1.602×10⁻¹⁹ C</td><td>c</td><td>3×10⁸ m/s</td></tr>
+<tr><td>m₀</td><td>9.1×10⁻³¹ kg</td><td>ε₀</td><td>8.85×10⁻¹² F/m = 8.85×10⁻¹⁴ F/cm</td></tr>
+</table>
+
+<h3 style="color:#c0392b;border-color:#c0392b;">★ 과제·계산 보조 상수 (PPT에 없음 — 필기 지참 필수)</h3>
+<div class="warn"><b>⚠</b> 아래는 PPT·과제에 안 나오지만 계산에 필요한 <b>일반 교재 표준값</b>. 오픈북 시험에서 교수가 안 주므로 지참. 본인 수업값과 다르면 교체.</div>
+<table>
+<tr><th>물질</th><th>항목</th><th>값</th><th>용도</th></tr>
+<tr><td rowspan="7"><b>Si</b>@300K</td><td>유효질량(전도,전자) mₙ*</td><td>0.26 m₀</td><td>v_th,n (SRH P1)</td></tr>
+<tr><td>유효질량(전도,정공) mₚ*</td><td>0.39 m₀</td><td>v_th,p (SRH P1)</td></tr>
+<tr><td>유효질량(DOS,전자/정공)</td><td>1.08 / 0.81 m₀</td><td>Nc, Nv 계산</td></tr>
+<tr><td>유효상태밀도 Nc / Nv</td><td>2.8×10¹⁹ / 1.04×10¹⁹ cm⁻³</td><td>n₁,p₁ (SRH P2)</td></tr>
+<tr><td>밴드갭 Eg / 진성농도 nᵢ</td><td>1.12 eV / 1.0×10¹⁰ cm⁻³</td><td>trap·R·G</td></tr>
+<tr><td>확산계수 Dn / Dp</td><td>≈36 / 12 cm²/s</td><td>역방향전류 J_so</td></tr>
+<tr><td>Nc·Nv 300K 간이식</td><td>Nc=2.51×10¹⁹·(mₙ*/m₀)^1.5 [cm⁻³]</td><td>Nc·Nv 구하기</td></tr>
+<tr><td rowspan="2"><b>GaAs</b></td><td>Eg / nᵢ / χ</td><td>1.42 eV / 2.1×10⁶ cm⁻³ / 4.07 eV</td><td>스펙트럼·B계수</td></tr>
+<tr><td>굴절률 n̄</td><td>3.4~3.66</td><td>추출 θc, T</td></tr>
+<tr><td><b>굴절률</b></td><td>GaAs 3.4 / GaP 3.3 / GaN 2.5 / 에폭시 1.8 / 공기 1.0</td><td>임계각 θc</td></tr>
+<tr><td rowspan="3"><b>상수·식</b></td><td>광자변환 hc</td><td>1240 eV·nm (E[eV]=1240/λ[nm])</td><td>파장↔에너지</td></tr>
+<tr><td>무한우물 h²/(8m₀)</td><td>0.376 eV·nm²</td><td>E₁=0.376/(α·L²[nm])</td></tr>
+<tr><td>Varshni(GaAs) / 시감</td><td>Eg₀=1.519,A=5.41e-4,B=204 / 555nm V=1,683lm/W</td><td>온도·광속</td></tr>
+</table>
+<div class="note"><b>단위 통일</b>: σ[cm²]·v_th[cm/s]·농도[cm⁻³] → c=σv_th[cm³/s]. <b>v_th엔 전도질량(0.26/0.39), Nc·Nv엔 DOS질량(1.08/0.81)</b>. v_th 계산 시 kT는 J(3kT=1.242×10⁻²⁰). J↔eV는 ÷1.602×10⁻¹⁹.</div>
+
+<div class="toc"><h3>목차 (챕터 순)</h3><ol>
+<li><a href="#s36">3.6 pn 접합 역방향 전류</a> <span class="small">(L17)</span></li>
+<li><a href="#s37">3.7 동적저항·커패시턴스</a> <span class="small">(L17)</span></li>
+<li><a href="#s39">3.9 pn 접합 밴드도</a> <span class="small">(L17)</span></li>
+<li><a href="#srh">Ref-2 Ch.5: 재결합-생성 &amp; SRH 통계</a> <span class="small">(L17/과제-SRH)</span></li>
+<li><a href="#s310">3.10 이종접합</a> <span class="small">(L19·L20/과제6)</span></li>
+<li><a href="#s311">3.11 LED 원리 &amp; 발광 스펙트럼</a> <span class="small">(L20/과제7)</span></li>
+<li><a href="#tb2">TB-2 Ch.3: Radiative recombination 이론</a> <span class="small">(L21)</span></li>
+<li><a href="#s312">3.12 양자우물 고휘도 LED</a> <span class="small">(L22·L23·L24/과제8)</span></li>
+<li><a href="#s313">3.13 LED 재료·구조</a> <span class="small">(L25·L26)</span></li>
+<li><a href="#s314">3.14 LED 효율·광속</a> <span class="small">(L27·L28)</span></li>
+<li><a href="#s315">3.15~3.17 LED 특성·형광체·백색 LED</a> <span class="small">(L28)</span></li>
+<li><a href="#ch4" style="font-weight:bold;color:#c0392b;">Ch.4 유도방출·광증폭·레이저 (4.1~4.2)</a> <span class="small">(L29) ★신규</span></li>
+<li><a href="#hw">부록. 과제 4개 계산 체인</a></li>
+</ol></div>
+
+<h2 id="s36">3.6 pn 접합 역방향 전류 <span class="small" style="color:#cde">(L17 p2~4)</span></h2>
+<p>역방향 바이어스 pn접합: Hole PE 장벽이 개방회로 eV₀ → 역바이어스 e(V₀+V_r)로 커짐. 역방향 전류 = (1)중성영역 확산 + (2)공핍영역 열생성.</p>
+<div class="eq">이상다이오드(Shockley):  J = J_so·[exp(eV/k_BT) − 1]
+포화전류:  J_so = [ (e·D_h/L_h·N_d) + (e·D_e/L_e·N_a) ]·nᵢ²     (∝ nᵢ²)
+(cf) 순방향 재결합전류:  J_recom = J_ro·[exp(eV/2k_BT) − 1]   ← 분모 2k_BT
+     J_ro = (e·nᵢ/2)·( W_p/τ_e + W_n/τ_h )
+전체 역방향:  J_rev = ( e·D_h/L_h·N_d + e·D_e/L_e·N_a )·nᵢ²  +  e·W·nᵢ/τ_g
+τ_g = τ_e + τ_h (평균 열생성시간)
+동질접합 공핍폭:  W = [ 2ε(N_a+N_d)(V₀−V)/(e·N_a·N_d) ]^(1/2)
+np = nᵢ² = N_c·N_v·exp(−E_g/kT)</div>
+<div class="note"><b class="k">온도의존(ln I_rev vs 1/T)</b>: 고온→nᵢ²(확산)지배 / 저온→nᵢ(열생성)지배. Ge 경계 ~238K. 세로축 로그.</div>
+
+<h2 id="s37">3.7 동적저항 &amp; 커패시턴스 <span class="small" style="color:#cde">(L17 p5~9)</span></h2>
+<h3>A. 공핍 커패시턴스 Cdep</h3>
+<div class="eq">Cdep = εA/W = A·[ e·ε·N_a·N_d / (2(N_a+N_d)(V₀−V)) ]^(1/2)
+p⁺n (N_a≫N_d):  Cdep = A·[ e·ε·N_d/(2(V₀−V)) ]^(1/2)
+역바이어스 V=−V_r:  <b class="k">Cdep ∝ 1/√V_r</b>.  크기 ~10~10³ pF/mm²</div>
+<h3>B. 동적저항 &amp; 확산 커패시턴스</h3>
+<div class="eq">pn전류 I=I₀·exp(eV/k_BT),  동적저항 r_d = dV/dI = V_th/I  (V_th=k_BT/e)
+확산 C_diff = dQ/dV = τ_h·I/V_th = τ_h/r_d
+long diode: C_diff = τ_h·I/(2V_th) = τ_h/(2r_d) / short: C_diff = τ_t·I/V_th, τ_t=l_n²/(2D_h)
+크기: C_diff~nF/mm² ≫ Cdep~pF/mm²</div>
+
+<h2 id="s39">3.9 pn 접합 밴드도 <span class="small" style="color:#cde">(L17 p10~13)</span></h2>
+<div class="eq">n측: E_c−E_Fn = kT·ln(N_d/N_c)
+p측: E_c−E_Fp = kT·ln[nᵢ²/(N_a·N_c)]
+eV₀ = E_Fn−E_Fp = kT·ln(N_a·N_d/nᵢ²),  eV₀ = Φ_p−Φ_n</div>
+<p class="small">순방향 장벽 넘는 비율 ∝ exp[−e(V₀−V)/kT], 역방향 ∝ exp[−e(V₀+V_r)/kT].</p>
+
+<h2 id="srh">Ref-2 Ch.5: 재결합-생성 &amp; SRH 통계 <span class="small" style="color:#cde">(L17 / 과제-SRH)</span> <span class="vf">검증</span></h2>
+
+<h3>운동량 보존 &amp; 직접/간접천이 <span class="pg">L17 p17~19</span></h3>
+<ul>
+<li>R-G는 에너지+운동량 둘 다 보존. 광자=운동량≈0→<b>수직천이</b>, phonon=운동량 큼→<b>수평천이</b>.</li>
+<li><b class="k">직접(GaAs)</b>: 전도대 최소·가전자대 최대 같은 k(=0)→band-to-band 빠름. R=B·n·p.</li>
+<li><b class="k">간접(Si·GaP·Ge)</b>: 다른 k→phonon 필요(3입자)→band-to-band 극히 느림→SRH 지배→LED 부적합.</li>
+</ul>
+<h3>재결합 6종 <span class="pg">L17 p20~27</span></h3>
+<table>
+<tr><th>종류</th><th>경로</th><th>빛/열</th></tr>
+<tr><td>① Band-to-band(직접)</td><td>전도대 전자→가전자대 정공 직접 소멸. direct thermal. 직접갭만</td><td><b>빛</b></td></tr>
+<tr><td>② R-G center(SRH)</td><td>midgap trap(Eт)이 한쪽 먼저 잡고 반대쪽 잡아 쌍소멸. indirect thermal</td><td><b>열</b></td></tr>
+<tr><td>③ Shallow level</td><td>donor/acceptor 중간역할. 상온 비효율(재방출), 저온↑</td><td>빛(약)</td></tr>
+<tr><td>④ Exciton</td><td>전자-정공 수소원자처럼 묶임. sub-bandgap. GaP:N·저온</td><td>빛</td></tr>
+<tr><td>⑤ Auger</td><td>캐리어 2개 충돌, 재결합E를 제3캐리어가 받아 thermalize. 농도↑ 급증</td><td><b>열</b></td></tr>
+</table>
+<p class="small">생성 4종: ①band-band(열/빛) ②R-G center 매개(역방향 공핍 열생성전류 원천) ③center photoemission ④impact ionization(Auger 역, avalanche breakdown).</p>
+
+<h3>직접 재결합 수명 <span class="pg">L17 p22~23</span></h3>
+<div class="eq">R = B·n·p,  d(δp)/dt = −B(np−nᵢ²)
+약주입(δp≪p₀): R_net ≈ δp/τ_e,  <b>τ_e = 1/(B·N)</b>  (N=다수캐리어)
+강주입: R_net ≈ B·δp²</div>
+<p class="small"><b class="k">τ_e ∝ 1/N (도핑 반비례)</b> — SRH τ가 도핑 무관인 것과 대비.</p>
+
+<h3>SRH 통계 핵심 수식 <span class="pg">L17 p32~66</span></h3>
+<p>가정: midgap 근처 단일 trap(Eт) 하나. nт=전자로 찬 center, pт=빈 center, Nт=nт+pт. 정상상태 rₙ=rₚ=R.</p>
+<h4>4가지 천이 &amp; 포획계수 — [P1,P3]</h4>
+<div class="eq">v_th = √(3kT/m*)  (전자·정공 각각, cm/s) ... [P1]
+(a)전자포획 cₙ·n·pт (b)전자방출 eₙ·nт (c)정공포획 cₚ·p·nт (d)정공방출 eₚ·pт
+포획계수:  cₙ = σₙ·v_th,n,  cₚ = σₚ·v_th,p   [cm³/s] ... [P3]</div>
+<h4>n₁, p₁ &amp; detailed balance — [P2,P3']</h4>
+<div class="eq">트랩점유율: nт₀/Nт = 1/(1+exp[(Eт′−E_F)/kT])  (Fermi-Dirac)
+n₁ = nᵢ·exp[(Eт′−Eᵢ)/kT] = N_c·exp[−(E_c−Eт)/kT]
+p₁ = nᵢ·exp[(Eᵢ−Eт′)/kT] = N_v·exp[−(Eт−E_v)/kT]
+항상:  n₁·p₁ = nᵢ²
+방출계수:  eₙ = cₙ·n₁,  eₚ = cₚ·p₁ ... [P3']</div>
+<div class="note"><b class="k">Eт′ = Eт ± kT·ln(gт)</b> (degeneracy 보정, (+)acceptor/(−)donor). <b>gт=1이면 Eт′=Eт</b> → 과제-SRH는 gт=1. n₁,p₁ 식엔 E_F 없음→도핑 무관.</div>
+<h4>특성 수명 &amp; SRH 최종식 — [P4,P5,P6]</h4>
+<div class="eq">τₙ = 1/(cₙ·Nт),  τₚ = 1/(cₚ·Nт)  [초]  ... [P4]
+        np − nᵢ²
+R = ─────────────────────────  ← SRH  ... [P5·P6]
+     τₚ(n+n₁) + τₙ(p+p₁)
+저주입: R≈δp/τₚ / 고주입: R≈δn/(τₙ+τₚ)</div>
+<div class="note"><b class="k">τ는 Nт에 반비례, 도핑 무관</b>. 분자 np−nᵢ²가 부호 결정(+재결합/−생성). 포획단면적 σ=πr²(과녁), c=σ·v_th.</div>
+<h4>공핍영역 생성 — [P7]</h4>
+<div class="eq">n≪n₁, p≪p₁ (np≪nᵢ²) → R&lt;0 = 순생성
+G = −R = nᵢ/τ_g,  τ_g = τₚ(n₁/nᵢ)+τₙ(p₁/nᵢ).  Eᵢ=Eт → τ_g=τₙ+τₚ
+(역방향 공핍 열생성전류 e·W·nᵢ/τ_g 가 이것)</div>
+
+<h2 id="s310">3.10 이종접합 <span class="small" style="color:#cde">(L19·L20 / 과제6)</span></h2>
+<h3>Anderson 규칙 (전자친화도)</h3>
+<div class="eq">ΔE_c = χ₁ − χ₂     (전도대 offset = 전자친화도 차)
+ΔE_v = ΔE_g − ΔE_c  (ΔE_g = E_g2 − E_g1) → ΔE_g = ΔE_c + ΔE_v</div>
+<div class="note"><b>AlₓGa₁₋ₓAs(과제6)</b>: χ(x)=4.07−1.1x, E_g(x)=1.422+1.2475x eV (0&lt;x&lt;0.45). GaAs χ=4.07.</div>
+<table><tr><th>Type</th><th>정렬</th><th>예</th></tr>
+<tr><td>I straddled</td><td>좁은갭이 넓은갭에 포개짐 (전자·정공 둘 다 좁은갭 가둠)</td><td>GaAs/AlGaAs</td></tr>
+<tr><td>II staggered</td><td>엇갈림 (전자·정공 다른 재료)</td><td>GaInAs/GaAsSb</td></tr>
+<tr><td>III broken</td><td>갭 안 겹침</td><td>InAs/GaSb,HgTe/CdTe</td></tr></table>
+<h3>접합 전 E_F / Vbi <span class="pg">L19 p8 정정본</span></h3>
+<div class="eq">n형(물질2): E_c2−E_F2 = kT·ln(N_c2/N_d2)
+p형(물질1): E_F1−E_v1 = kT·ln(N_v1/N_a1)   ← ⚠정정본 첨자
+일함수: Φ_n2=χ₂+(E_c2−E_F2), Φ_p1=χ₁+E_g1−(E_F1−E_v1)
+eV_bi = Φ_p1 − Φ_n2
+또는: eV_bi = E_g1 − ΔE_c + kT·ln(N_aN_d/N_c2N_v1) = E_g2 + ΔE_v + kT·ln(N_aN_d/N_c2N_v1)</div>
+<h3>공핍층·전기장·전위 (공핍근사, ε₁≠ε₂) <span class="pg">L19 p11~12</span></h3>
+<div class="eq">전하중성: q·N_d·x_n = q·N_a·x_p
+x_p = [ (2/q)·ε₁ε₂·(N_d/N_a)·V_bi / (ε₁N_a+ε₂N_d) ]^(1/2)
+x_n = [ (2/q)·ε₁ε₂·(N_a/N_d)·V_bi / (ε₁N_a+ε₂N_d) ]^(1/2)
+W = [ (2/q)·ε₁ε₂·(N_a+N_d)²·V_bi / ((ε₁N_a+ε₂N_d)·N_aN_d) ]^(1/2)
+Q = [ 2q·ε₁ε₂·N_aN_d·V_bi/(ε₁N_a+ε₂N_d) ]^(1/2) = q·N_d·x_n = q·N_a·x_p
+전위강하: V_n=q·N_d·x_n²/(2ε₂), V_p=q·N_a·x_p²/(2ε₁),  V_bi=V_n+V_p</div>
+<div class="eq">전하밀도 ρ:  n측 +q·N_d, p측 −q·N_a (계단)
+Poisson: dE/dx=ρ/ε, dV/dx=−E
+전기장 E(x): 삼각형, 계면 최대 |E_max|=q·N_d·x_n/ε₂=q·N_a·x_p/ε₁
+⚠이종접합: E는 계면서 불연속(ε 다름), D=εE는 연속(ε₁E_p=ε₂E_n=Q)</div>
+<div class="note"><b class="k">⚠</b> x_n 분자 N_a(÷N_d), x_p 분자 N_d(÷N_a). ε=ε_r·ε₀. 검산: V_n+V_p=Vbi. 도핑 낮은 쪽 공핍 넓고 벤딩 완만.</div>
+<h3>밴드도 특징</h3>
+<ul><li>E_F 수평·연속. 계면서 E_c는 ΔE_c, E_v는 ΔE_v만큼 <b>불연속</b>. 전도대 계면에 <b>spike/notch</b>.</li>
+<li>Np(E_g1&gt;E_g2) vs pP. 계면 수송: thermionic emission + tunneling. <b>넓은갭 다수캐리어가 우세 주입</b>(N형→전자, P형→정공).</li></ul>
+
+<h2 id="s311">3.11 LED 원리 &amp; 발광 스펙트럼 <span class="small" style="color:#cde">(L20 / 과제7)</span></h2>
+<ul><li>직접갭 pn접합, 순방향→전자 p측 주입→재결합→광자(hν≈Eg). 재결합률∝n·p→confine→효율↑.</li>
+<li><b>DH(Double Heterostructure)</b>: 좁은갭을 넓은갭 2개로 양쪽 감쌈→캐리어 가둠↑→양자우물 기반. Homojunction 저효율(p 좁아야 탈출/표면재결합/재흡수).</li></ul>
+<h3>발광 스펙트럼 — [과제7] <span class="pg">L20 p11~21</span></h3>
+<div class="eq">세기: I(hν) ∝ (hν−Eg)^(1/2)·exp[−(hν−Eg)/kT]
+피크:  hν₀ = E_g + (1/2)·k_BT
+반치폭:  Δ(hν) = h·Δν = 1.8·k_BT  (슬라이드 그림), 교재 간이식 3kT
+파장: λ_peak=1240/hν₀[eV] nm,  Δλ = λ₀²·Δ(hν)/(hc) = λ₀²·Δ(hν)/1240 [nm]
+dλ/d(hν) = −hc/(hν)² = −λ²/hc
+Varshni: E_g(T)=E_g0−A·T²/(B+T). 냉각→Eg↑→λ↓(≈0.24nm/℃)</div>
+<div class="note"><b class="k">과제7</b>(과제6 GaAs LED기준, Eg=1.42, 300K): hν₀=1.433eV=865nm, Δ(hν)=1.8kT=0.0466eV, Δλ=28nm. <b>에너지폭은 Eg무관(kT만), 파장폭은 λ²비례</b>.</div>
+<h3>Fermi-Dirac 분포 <span class="pg">L20 p12</span></h3>
+<div class="eq">n=N_c·F₁/₂(η_c), p=N_v·F₁/₂(η_v), f(E)=1/(1+exp[(E−E_F)/kT])
+비축퇴(E_c−E_F≥3kT): n=N_c·exp[(E_F−E_c)/kT], p=N_v·exp[(E_v−E_F)/kT]
+N_c=2(2π·mₙ*·kT/h²)^(3/2), N_v=2(2π·mₚ*·kT/h²)^(3/2)</div>
+
+<h2 id="tb2">TB-2 Ch.3: Radiative recombination 이론 <span class="small" style="color:#cde">(L21)</span></h2>
+<h3>1. van Roosbroeck–Shockley (반고전)</h3>
+<div class="eq">필요값: Eg, 흡수계수 α(ν), 굴절률 n̄
+R₀ = 8πc·n̄²·α₀·√(kT/Eg)·(kT/ch)³·∫[xg→∞] x²√(x−xg)/(eˣ−1)dx  (x=hν/kT, xg=Eg/kT)
+Bimolecular: R=B·n·p. 평형 R=R₀=B·nᵢ² → B=R₀/nᵢ²
+B(직접 III-V)≈10⁻⁹~10⁻¹¹ cm³/s, 간접 훨씬 작음. τ_sp=1/(B·N)</div>
+<h3>2. Einstein 계수</h3>
+<div class="eq">흡수 R₁₂=B₁₂N₁ρ(ν), 방출 R₂₁=A₂₁N₂(자발)+B₂₁N₂ρ(ν)(유도)
+평형+Boltzmann+Planck → <b>B₁₂=B₂₁</b>, <b>A₂₁/B₂₁ = 8πhν³/c³</b>, τ_sp=1/A₂₁
+R₂₁(stim)/R₂₁(spon)=(c³/8πhν³)ρ(ν), R₂₁(stim)/R₁₂(abs)=N₂/N₁
+<b class="k">LASER: population inversion(N₂&gt;N₁) + optical cavity</b></div>
+<h3>3. Fermi's golden rule</h3>
+<div class="eq">A(r,t)=A₀ê·cos(k·r−ωt), dipole근사 e^(ik·r)≈1
+R=W=(2π/ħ)·Σ|⟨f|H'|i⟩|²·δ(E_f−E_i−ħω), H'≈(e/m)A·p
+R=(2π/ħ)(eA₀/2m₀)²·|ê·p_if|²·g_J(ħω)
+α(ω)=Rħω/I = [e²(2μ*)^(3/2)/(2πε₀cn_r m₀²ħ³ω)]·|ê·p_if|²·√(ħω−Eg)
+g_J(ħω)=(1/2π²)(2μ*/ħ²)^(3/2)·√(ħω−Eg)
+k-selection rule(수직천이). Kane 4-band. f_v−f_c&lt;0→optical gain</div>
+
+<h2 id="s312">3.12 양자우물 고휘도 LED <span class="small" style="color:#cde">(L22·L23·L24 / 과제8)</span></h2>
+<h3>A. 전체 에너지 &amp; 무한우물 — [과제8 문제2]</h3>
+<div class="eq">E_n = E_c + n²h²/(8m*d²) + ħ²k_y²/(2m*) + ħ²k_z²/(2m*)  (x만 양자화, DOS 계단형)
+무한우물: E_n = n²π²ħ²/(2ma²) = n²h²/(8m*L²)</div>
+<div class="note"><b class="k">eV 빠른계산</b>: E₁[eV]=0.376/(α·L²[nm]). 과제8: 0.376/(0.17·3²)=0.246eV.</div>
+<h3>B. 유한우물 (m일정) — [과제8 문제3]</h3>
+<div class="eq">깊이 V₀=ΔE_c. k=√(2m*E)/ħ, κ=√(2m*(V₀−E))/ħ
+짝: k·tan(kL/2)=κ (즉 tan(kL/2)=κ/k) / 홀: cot(kL/2)=−κ/k
+그래프해: (kL/2)²+(κL/2)²=2m*V₀(L/2)²/ħ² 반원과 교점
+유한우물 E₁은 무한우물보다 항상 작음</div>
+<h3>C. BenDaniel–Duke (m 다름) — [과제8 문제4]</h3>
+<div class="eq">BC(x=±L/2): ① ψ 연속 ② (1/m*)(dψ/dx) 연속
+우물 k=√(2m_w*E)/ħ, 장벽 κ=√(2m_b*(V₀−E))/ħ
+짝: (k/m_w*)·tan(kL/2) − (κ/m_b*) = 0
+홀: (k/m_w*)·cot(kL/2) + (κ/m_b*) = 0
+m_w*=m_b*이면 §B로 환원. 장벽질량 클수록 E₁↓</div>
+<div class="note">AlGaAs: m*/m₀=0.067+0.083x, Eg=1.424+1.247x. 과제8(GaN/InGaN): m_w*=0.17, m_b*=0.20 m₀.</div>
+<h3>D. Anderson vs Tersoff — [과제8 문제1]</h3>
+<div class="eq">Anderson(진공준위 정렬): ΔE_c = χ_w − χ_b,  ΔE_v = ΔEg − ΔE_c
+Tersoff(CNL 정렬): ΔE_v = E_CNL,b − E_CNL,w,  ΔE_c = ΔEg − ΔE_v
+(ΔEg = Eg,b − Eg,w)</div>
+<div class="note"><b>CNL(전하중성준위)</b> = 밴드갭 내 전하중성 기준 준위(물질 고유). Tersoff는 두 물질 CNL을 일치시킴(계면 dipole/MIGS). CNL이 Ev 기준이면 ΔE_v=CNL 차. Anderson은 진공준위, Tersoff는 CNL 정렬.<br>
+<b class="k">과제8</b>: Anderson ΔE_c=0.25·ΔE_v=0.32 (44:56) / Tersoff ΔE_c=0.17·ΔE_v=0.40 (30:70). 모델이 ΔE_c(=우물깊이 V₀)를 바꿔 E₁에 영향.</div>
+<h3>E. QCSE / DQW·MQW·초격자 <span class="pg">L23·L24</span></h3>
+<ul><li><b>QCSE</b>: −eFz 섭동, 1차 ΔE⁽¹⁾=0(대칭우물), 2차 ∝−F². Airy 함수.</li>
+<li><b>DQW</b>: 대칭이면 바닥 2개 분리. Transfer matrix(계면 2×2 곱), 외부장벽 발산항=0 → M₂₂=0이 bound-state E.</li>
+<li><b>MQW/초격자</b>: 무한주기→miniband. BDD+Bloch → Kronig-Penney. Γ(k=0)~X(k=π/L). 비대칭 DQW+전기장: anti-crossing(resonance tunneling).</li></ul>
+
+<h2 id="s313">3.13 LED 재료·구조 <span class="small" style="color:#cde">(L25·L26)</span></h2>
+<h3>Vegard's law &amp; 재료</h3>
+<div class="eq">a(AₓB₁₋ₓ) = x·a_A + (1−x)·a_B   (격자상수 = 선형 가중합)
+Eg(x) ≈ x·Eg_A+(1−x)·Eg_B − b·x(1−x)  (bowing b)
+AlGaAs: Eg(x)=1.424+1.247x, m*/m₀=0.067+0.083x</div>
+<p class="small">Binary(2) Si₁₋ₓGeₓ / Ternary(3) AlₓGa₁₋ₓAs,InGaN / Quaternary(4) InGaAsP. Misfit strain f=|a_epi−a_sub|/a_sub, Matthews-Blakeslee 임계두께, strain compensation. 성장 MBE/MOCVD. UV(AlGaN)~청(InGaN)~녹(GaP:N)~적(GaAsP).</p>
+<h3>전류 흐름 설계 <span class="pg">L26</span></h3>
+<ul><li><b>CSL(window layer)</b>: 전극 밑 전류 옆으로. 저저항·두꺼움·투명(Eg_CSL&gt;Eg_active). GaP 투명·저흡수, AlGaAs 정합but Urbach↑. 두께 최적 5~30µm(15µm→효율~30배).</li>
+<li><b>Current spreading length</b>: J(x)=J₀exp(−x/L_s), <b class="k">L_s ∝ J₀^(−1/2)</b>, L_s=[n_ideal·kT·t/(e·ρ·J₀)]^(1/2). 전류↑→crowding.</li>
+<li><b>Current crowding</b>(절연기판): n-buffer 저항→mesa 가장자리 몰림. 해결 두꺼운 저저항 n-buffer. 소자≪L_s면 무시.</li>
+<li><b>CBL</b>: 전극 크기 n형 blocking층을 p형 속에 묻어 전류 우회→전극 밑 발광 방지.</li></ul>
+
+<h2 id="s314">3.14 LED 효율·광속 <span class="small" style="color:#cde">(L27·L28)</span></h2>
+<h3>광 추출 — TIR &amp; 추출비 <span class="pg">L27</span></h3>
+<div class="eq">EQE(η_ext) = IQE(η_int) × 추출효율(η_extraction)
+임계각: sin θ_c = n_a/n_s (공기1). 예 n_s=3.4→θ_c=17.1°
+입체각 Ω=∬sinθdθdφ, cone비율=½(1−cos θ_c)
+투과율: T=4·n_s·n_a/(n_s+n_a)²,  추출비=½(1−cos θ_c)×T
+GaAs 맨칩 1.6%, 에폭시돔(1.8) 6.3%</div>
+<h3>흡수 &amp; die shaping</h3>
+<div class="eq">Urbach tail: α=α_g·exp[(E−Eg)/E_Urbach], E_Urbach≈kT (phonon/도핑요동/조성요동)
+Free-carrier: Drude α_fc∝λ², 양자 λ^1.5/2.5/3.5</div>
+<p class="small">직육면체(cone 6개,저효율), 원통(escape ring), <b>TIP</b>(측벽~35°,EQE55%). Texturing(c면 GaN wet etch 불가). <b>TS</b>(GaAs 떼고 투명 GaP bond,1.5~3배). <b>AR</b>: n_AR=√(n_s·n_air),λ/4. Flip-chip. Reflector 5종.</p>
+<h3>효율 4지표 <span class="pg">L28</span></h3>
+<div class="eq">IQE η_int = R_rad/R_total = τ_nr/(τ_r+τ_nr) = (P_int/hν)/(I/e)
+EE η_extraction = (외부방출)/(내부생성),  EQE = IQE×EE = (P_o/hν)/(I/e)
+PCE η_PCE = P_o/(I·V) = EQE·(hν/eV) ≈ EQE·(Eg/eV)</div>
+
+<h2 id="s315">3.15~3.17 LED 특성·형광체·백색 LED <span class="small" style="color:#cde">(L28)</span></h2>
+<h3>광속(luminous flux)</h3>
+<div class="eq">Φ_v = P_o × 683 [lm/W] × V(λ)
+V(λ)=시감효율, 555nm peak=1. 예 650nm V≈0.10, 532nm V≈0.87
+efficacy = Φ_v/(I·V) [lm/W]</div>
+<div class="note">예: 적 10mW@650nm→0.68lm, 녹 5mW@532nm→2.97lm. <b class="k">교재 flux 슬라이드 2곳 오류표기</b>.</div>
+<h3>백색 LED &amp; Franck-Condon</h3>
+<ul><li>Photoluminescence: 형광체 고E 흡수→저E 방출(Stokes shift). <b class="k">YAG:Ce³⁺</b>(청흡수→황방출)+청색칩→백색. Y₂O₃:Eu³⁺→적(613nm).</li>
+<li><b>Franck-Condon</b>: 전자전이≫핵운동→수직전이. P=(전자)(스핀)(진동겹침=FC factor). Born-Oppenheimer+Condon. 세기: 스핀&gt;전자(궤도)&gt;FC factor.</li></ul>
+
+<h2 id="ch4" style="background:#c0392b;">Ch.4 유도방출·광증폭·레이저 (4.1~4.2) <span class="small" style="color:#fdd;">(L29) ★기말 신규 범위</span> <span class="vf">검증</span></h2>
+<p class="small">범위: <b>4.1 Stimulated Emission, Photon Amplification, Lasers</b> + <b>4.2 Stimulated Emission Rate and Emission Cross-Section</b>. (4.3 Erbium 이후는 제외)</p>
+
+<h3>4.1 A. 유도방출 &amp; population inversion <span class="pg">L29 p7~8</span></h3>
+<div class="fig"><img src="정리본_그림/ch4_3process.png"><div class="figcap">흡수 / 자발방출 / 유도방출</div></div>
+<ul>
+<li><b>Absorption(흡수)</b>: hν 흡수, 전자 E₁→E₂.</li>
+<li><b>Spontaneous emission(자발방출)</b>: E₂→E₁, 광자 방출, <b>무작위 방향</b>.</li>
+<li><b class="k">Stimulated emission(유도방출)</b>: 입사 광자가 E₂ 전자를 유도 → <b>같은 에너지·같은 위상·같은 방향·같은 편광</b>의 광자 2개(복제). ← 레이저 증폭의 핵심.</li>
+</ul>
+<div class="note"><b>LASER</b> = Light Amplification by Stimulated Emission of Radiation. 광증폭엔 <b class="k">population inversion(N₂&gt;N₁)</b> 필요. <b>2준위계로는 inversion 불가</b>(Boltzmann, 정상상태서 흡수=유도방출 상쇄).</div>
+
+<h3>4.1 B. 3준위계 레이저 (루비) <span class="pg">L29 p9~12</span></h3>
+<div class="fig"><img src="정리본_그림/ch4_3level.png"><div class="figcap">3준위 루비 레이저 (Cr³⁺ in Al₂O₃)</div></div>
+<ul>
+<li>(a) Cr³⁺ 바닥 E₁ → 광펌핑으로 E₃(pump level).</li>
+<li>(b) E₃ → 빠르게 E₂로 decay (phonon 방출). <b>E₂ = metastable(준안정·장수명) 상태</b>.</li>
+<li>(c) E₂ 장수명이라 전자 쌓임 → <b>E₂·E₁ 간 population inversion</b>.</li>
+<li>(d) 자발방출 광자(hν₂₁=E₂−E₁)가 유도방출 개시 → <b>연쇄(avalanche) → coherent 광자</b>.</li>
+</ul>
+<div class="note"><b class="k">optical cavity(광공진기) 필수</b>: 유도방출 빛을 거울로 앞뒤 반사→cavity 안 증폭 누적. 루비: 694.3nm 적색, Xenon flash 광펌핑. Maiman(1960) 최초 레이저.</div>
+
+<h3>4.1 C. 4준위계 레이저 (Nd:YAG) <span class="pg">L29 p24</span></h3>
+<div class="fig"><img src="정리본_그림/ch4_4level.png"><div class="figcap">4준위 Nd:YAG 레이저</div></div>
+<ul>
+<li><b class="k">4준위계 = population inversion 쉬움</b> (3준위보다 유리, CW 가능).</li>
+<li>E₀(바닥)→E₃(pump)→E₂(upper laser, 장수명)→E₁(lower laser)→E₀.</li>
+<li>핵심: <b>lower laser level E₁이 바닥 E₀보다 위 → E₁이 거의 비어있음 → inversion(E₂&gt;E₁) 쉬움</b>. (3준위는 E₁=바닥이라 어려움)</li>
+<li>Nd:YAG 1064nm, τ₂=230µs, σ₂₁=37×10⁻²⁰cm².</li>
+</ul>
+
+<h3>4.2 흡수·방출 Cross-Section <span class="pg">L29 p27~32</span></h3>
+<div class="fig"><img src="정리본_그림/ch4_absorb.png"><div class="figcap">흡수계수 유도 (A·ΔI = −I·σ_ab·N₁·A·Δx)</div></div>
+<div class="eq">광자 flux: Φ_ph = I/hν  (I=빔 세기)
+이온 1개 흡수파워 = I·σ_ab,  단위부피 총흡수 = I·σ_ab·N₁
+A·ΔI = −I·σ_ab·N₁·A·Δx
+<b>흡수계수:  α = −ΔI/(I·Δx) = σ_ab·N₁</b>   (하준위 N₁)</div>
+<div class="fig"><img src="정리본_그림/ch4_emission.png"><div class="figcap">방출(유도) cross-section: +ΔI/(IΔx)=σ_em·N₂</div></div>
+<div class="eq">유도방출: 이온 1개 방출파워 = I·σ_em
+<b>방출로 빛 증가:  +ΔI/(I·Δx) = σ_em·N₂</b>   (상준위 N₂)
+σ_ab, σ_em 단위: (pm)²=10⁻²⁴m²=10⁻²⁰cm²</div>
+
+<h3>4.2 Gain coefficient &amp; 광증폭 <span class="pg">L29 p33~35</span> ★핵심</h3>
+<div class="fig"><img src="정리본_그림/ch4_gain.png"><div class="figcap">이득계수 g = σ_em·N₂ − σ_ab·N₁</div></div>
+<div class="eq">순 이득계수:  <b>g = [ΔI/(IΔx)]_net = σ_em·N₂ − σ_ab·N₁</b>
+2준위(이산): B₁₂=B₂₁ → σ_em=σ_ab
+실제(2 manifold, 주파수 의존):  g(ν) = σ_em(ν)·N₂ − σ_ab(ν)·N₁
+g(ν)=0 → σ_em·N₂=σ_ab·N₁ → 투명(transparent)
+g&gt;0 (N₂ inversion) → 증폭
+<b class="k">광파워 이득:  G = exp(g·L) = I(L)/I(0)</b>   (N₁,N₂ 균일 시 g 상수)</div>
+<div class="note"><b class="k">예제 4.2.2 (Nd³⁺ glass fiber)</b>: N₂=1×10¹⁹cm⁻³, σ_em=3×10⁻²⁰cm², L=20cm, N₁=0 가정(최대gain)
+g = σ_em·N₂ = 3×10⁻²⁰×1×10¹⁹ = <b>0.3 cm⁻¹ = 30 m⁻¹</b>
+G = exp(gL) = exp(0.3×20) = exp(6) = <b>403.4</b>
+dB: 10·log(403.4) = <b>26.1 dB</b></div>
+<div class="tip"><b>Ch.4 핵심 요약</b>: ① 유도방출=복제광자(같은 위상·방향) ② inversion 필요(2준위 불가, 3·4준위로) ③ metastable 상태가 핵심 ④ <b>α=σ_ab·N₁, gain g=σ_em·N₂−σ_ab·N₁</b> ⑤ <b>G=exp(gL)</b>, dB=10log(G) ⑥ cross-section은 SRH 포획단면적과 같은 "과녁" 개념.</div>
+
+<h2 id="hw">부록. 과제 4개 계산 체인</h2>
+<div class="chain"><b>① 과제-SRH</b> (p-Si+Au trap)
+P1 v_th=√(3kT/m*) [cm/s]  P2 n₁=Nc·exp[−(Ec−Eт)/kT], p₁=nᵢ²/n₁
+P3 cₙ=σₙv_th,n, cₚ=σₚv_th,p / eₙ=cₙn₁, eₚ=cₚp₁  P4 τₙ=1/(cₙNт), τₚ=1/(cₚNт)
+P5 Δn=10¹⁵: R=(np−nᵢ²)/[τₚ(n+n₁)+τₙ(p+p₁)]  P6 Δn=10¹⁹: 같은 R식
+P7 n=p=10⁷: R&lt;0=생성, G=−R=nᵢ/τ_g</div>
+<div class="chain"><b>② 과제6</b> (Al₀.₃Ga₀.₇As/GaAs N-p)
+χ(0.3)=3.74, Eg(0.3)=1.796, ΔE_c=4.07−3.74=0.33, ΔE_v=ΔEg−ΔE_c=0.046
+접합전 E_F → Vbi(=Φp1−Φn2) → x_p,x_n(ε₁=GaAs13.1,ε₂=AlGaAs12.0) → W → 밴드도
+결과: x_n≈430nm, x_p≈43nm, V_n+V_p=Vbi 검산</div>
+<div class="chain"><b>③ 과제7</b> (LED 스펙트럼, GaAs Eg=1.42)
+① hν_peak=Eg+½kT=1.433eV → λ=1240/1.433=865nm
+② Δ(hν)=1.8kT=0.0466eV → Δλ=λ²·Δ(hν)/1240=28nm</div>
+<div class="chain"><b>④ 과제8</b> (GaN/In₀.₁₅Ga₀.₈₅N SQW, L=3nm)
+문제1 Anderson ΔE_c=χ_w−χ_b=4.35−4.10=0.25 / Tersoff ΔE_v=E_CNL,b−E_CNL,w=2.35−1.95=0.40, ΔE_c=0.57−0.40=0.17
+문제2 무한: E₁=0.376/(0.17·3²)=0.246eV
+문제3 유한(m일정): tan(kL/2)=κ/k, ΔE_c(a),(b) 각각 그래프해
+문제4 BDD: (k/m_w*)tan(kL/2)=(κ/m_b*), m_w*=0.17 m_b*=0.20 m₀</div>
+
+<div class="note" style="margin-top:12px"><b>시험장 체크리스트</b> · ☐ 단위(cm,eV) · ☐ J↔eV(÷1.602e-19) · ☐ hc=1240 eV·nm · ☐ h²/8m₀=0.376 · ☐ 전자/정공 m* 구분 · ☐ ε=ε_r·ε₀ · ☐ J_ro 분모 2k_BT · ☐ x_n∝N_a/N_d · ☐ Δhν=1.8kT(과제7) · ☐ R 부호 · ☐ 무한&gt;유한우물 E₁ · ☐ Eт′=Eт(gт=1) · ☐ <b>Ch.4: α=σ_ab·N₁, g=σ_em·N₂−σ_ab·N₁, G=exp(gL), dB=10logG</b> · ☐ 유도방출=복제광자 · ☐ metastable·inversion.</div>
+
+<p class="small" style="margin-top:20px;color:#888;">— 끝. 이 파일 하나로 Ch.3(3.6~3.17) + Ch.4(4.1~4.2) 전 범위 커버. figure는 정리본_그림/ 폴더 참조.</p>
+
+</body></html>
